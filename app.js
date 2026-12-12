@@ -9,7 +9,7 @@
 // Ganti string kosong di bawah ini dengan URL Web App hasil Deploy Apps Script Anda:
 // Contoh: const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycb.../exec';
 // =========================================================================
-const SCRIPT_URL = '';
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw52ieaB1LLeTphH-pJq0vmaVp7FdzKxJYOpR8bRIRV/dev';
 
 const IS_LIVE_MODE = Boolean(SCRIPT_URL && SCRIPT_URL.startsWith('https://script.google.com/'));
 
