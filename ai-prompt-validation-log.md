@@ -1,0 +1,12 @@
+# AI Prompting & Output Validation Log — Nirhama Digital MVP
+
+Dokumen ini mencatat bagaimana AI digunakan sebagai *co-builder* serta verifikasi dan perbaikan teknis yang dilakukan secara mandiri untuk memastikan keamanan, keandalan integrasi Google Sheets, dan kesesuaian dengan *business rules* Nirhama Pest Control.
+
+| No | Area Validasi | Temuan / Risiko pada Output Awal | Perbaikan & Validasi yang Diterapkan | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | **CORS Preflight Google Apps Script** | Request `fetch()` POST dengan header `application/json` sering diblokir oleh kebijakan CORS *preflight* saat dipanggil dari GitHub Pages. | Mengubah header POST menjadi `Content-Type: text/plain;charset=utf-8` dan tetap mem-parsing `JSON.parse(e.postData.contents)` di sisi Apps Script. | Terverifikasi |
+| 2 | **Race Condition Nomor Order ID** | Jika dua user submit booking bersamaan, perhitungan `sheet.getLastRow()` berisiko menghasilkan `Order_ID` kembar. | Menambahkan `LockService.getScriptLock()` pada `doPost(e)` di `Code.gs` agar penulisan baris bersifat atomik. | Terverifikasi |
+| 3 | **Angka `0` di Awal Nomor HP Hilang** | Google Sheets secara default menganggap nomor telepon `0812...` sebagai angka sehingga angka `0` di depan terpotong. | Menambahkan prefix apostrof (`"'" + cleanPhone`) saat `appendRow()` agar tersimpan sebagai teks utuh. | Terverifikasi |
+| 4 | **Privasi Data pada Portal Lookup** | Akses laporan hanya dengan `Order_ID` berurutan (`0001`, `0002`) rentan ditebak pihak luar (*enumeration attack*). | Mewajibkan verifikasi ganda ringan (`Order ID + 4 Digit Terakhir No. HP`), mengembalikan pesan error generik jika gagal, dan tidak mengirim alamat/nomor HP penuh pada respons API `doGet`. | Terverifikasi |
+| 5 | **Business Rule Pembayaran Fleksibel** | Opsi *bayar pasca-treatment* untuk semua segmen berisiko menimbulkan piutang macet (*bad debt*) pada klien residensial. | Menambahkan peringatan kebijakan dinamis di UI saat user memilih `Residensial (B2C)` + `Pasca-Treatment`, memprioritaskan termin TOP hanya untuk klien komersial berkontrak/PO. | Terverifikasi |
+| 6 | **Fallback Demo Tanpa Backend** | Saat pengujian lokal sebelum URL Apps Script dipasang, form bisa gagal dan menghambat review UI. | Menambahkan *Mode Demo Lokal* otomatis berbasis `localStorage` + tombol pratinjau Laporan Treatment Digital siap cetak PDF (`window.print()`). | Terverifikasi |
