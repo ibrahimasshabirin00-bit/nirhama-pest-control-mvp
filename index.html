@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nirhama Digital — Booking Survei Mandiri & Portal Laporan Treatment</title>
+  <meta name="description" content="Jadwalkan survei pengendalian hama secara mandiri dalam 2 menit tanpa antre chat WhatsApp dan akses Laporan Treatment Digital kapan saja." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    .pest-card input:checked + div {
+      border-color: #059669;
+      background-color: #ecfdf5;
+      box-shadow: 0 0 0 1px #059669;
+    }
+    .radio-card input:checked + div {
+      border-color: #059669;
+      background-color: #ecfdf5;
+      box-shadow: 0 0 0 1px #059669;
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #printableReport, #printableReport * { visibility: visible; }
+      #printableReport {
+        position: fixed;
+        inset: 0;
+        background: white;
+        padding: 24px;
+        overflow: visible;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-brand-800 flex items-center justify-center text-white shadow-sm group-hover:bg-brand-700 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7.5 3v6c0 4.8-3.2 8.8-7.5 10-4.3-1.2-7.5-5.2-7.5-10V6L12 3z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 12.2l1.8 1.8 3.7-4"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-extrabold text-slate-900 tracking-tight text-lg leading-none block">NIRHAMA</span>
+          <span class="text-[11px] font-semibold text-brand-700 tracking-wider uppercase">Pest Control Portal</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+        <a href="#alur-layanan" class="hover:text-brand-700 transition">Alur Layanan</a>
+        <a href="#skema-paket" class="hover:text-brand-700 transition">Paket & Pembayaran</a>
+        <a href="#booking-survei" class="hover:text-brand-700 transition">Booking Survei</a>
+        <a href="#portal-laporan" class="hover:text-brand-700 transition">Cek Laporan</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <span id="connectionBadge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">
+          <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+          Mode Demo Lokal
+        </span>
+        <a href="#booking-survei" class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-sm font-semibold text-white bg-brand-700 hover:bg-brand-800 shadow-sm transition">
+          Booking Survei
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-slate-900 via-brand-900 to-slate-900 text-white">
+    <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#34d399 1px, transparent 1px); background-size: 24px 24px;"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-brand-200 text-xs font-semibold mb-6">
+            <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
+            Self-Service Booking & Digital Treatment Report Portal
+          </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+            Bebaskan Properti dari Hama <span class="text-brand-400 text-emerald-300">Tanpa Ribet Chat Berulang</span>
+          </h1>
+          <p class="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+            Jadwalkan survei pest control secara mandiri dalam 2 menit, lihat estimasi biaya sejak awal, pilih skema pembayaran fleksibel, dan unduh <strong class="text-white">Laporan Treatment Digital</strong> kapan saja untuk kebutuhan audit maupun arsip pribadi.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3.5">
+            <a href="#booking-survei" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-bold text-slate-900 bg-emerald-400 hover:bg-emerald-300 shadow-lg shadow-emerald-950/30 transition">
+              Booking Survei Sekarang
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+            </a>
+            <a href="#portal-laporan" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-white bg-white/10 hover:bg-white/15 border border-white/20 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              Cek Status & Laporan Treatment
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Highlight Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-6 space-y-4">
+            <p class="text-xs font-bold uppercase tracking-wider text-emerald-300">Mengapa Nirhama Digital?</p>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-1 gap-3.5">
+              <div class="flex items-start gap-3 bg-slate-950/35 p-3.5 rounded-xl border border-white/10">
+                <div class="w-9 h-9 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0 font-bold text-sm">01</div>
+                <div>
+                  <h3 class="font-bold text-sm text-white">Booking Survei 24/7 Tanpa Antre WA</h3>
+                  <p class="text-xs text-slate-300 mt-0.5">Input luas bangunan, jenis hama, dan slot survei langsung masuk jadwal tim teknis.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 bg-slate-950/35 p-3.5 rounded-xl border border-white/10">
+                <div class="w-9 h-9 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0 font-bold text-sm">02</div>
+                <div>
+                  <h3 class="font-bold text-sm text-white">Skema Pembayaran Fleksibel</h3>
+                  <p class="text-xs text-slate-300 mt-0.5">Mendukung pembayaran Pasca-Kontrak (DP 30%) maupun Pasca-Treatment (B2B/Kontrak).</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 bg-slate-950/35 p-3.5 rounded-xl border border-white/10">
+                <div class="w-9 h-9 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0 font-bold text-sm">03</div>
+                <div>
+                  <h3 class="font-bold text-sm text-white">Laporan Treatment Digital Audit-Ready</h3>
+                  <p class="text-xs text-slate-300 mt-0.5">Akses arsip laporan survei & hasil treatment kapan saja cukup dengan Order ID.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Alur Layanan Section -->
+  <section id="alur-layanan" class="py-16 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <span class="text-xs font-bold uppercase tracking-wider text-brand-700">Transparansi End-to-End</span>
+        <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900">Alur Layanan Nirhama yang Terstruktur</h2>
+        <p class="mt-2 text-sm sm:text-base text-slate-600">Seluruh tahapan dari booking survei hingga terbitnya Laporan Treatment tercatat otomatis dalam satu Order ID.</p>
+      </div>
+
+      <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 relative">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-brand-700 text-white font-bold text-sm mb-3">1</span>
+          <h3 class="font-bold text-slate-900 text-sm">Booking Mandiri</h3>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Isi jenis hama, luas bangunan, dan jadwal survei via web tanpa menunggu balasan chat.</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-brand-700 text-white font-bold text-sm mb-3">2</span>
+          <h3 class="font-bold text-slate-900 text-sm">Survei & Penawaran</h3>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Teknisi melakukan inspeksi titik infestasi, lalu mengirim Laporan Survei & Penawaran resmi.</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-brand-700 text-white font-bold text-sm mb-3">3</span>
+          <h3 class="font-bold text-slate-900 text-sm">Kontrak & Opsi Bayar</h3>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Penerbitan kontrak (1 bulan / bulanan) dengan opsi bayar Pasca-Kontrak atau Pasca-Treatment*.</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-brand-700 text-white font-bold text-sm mb-3">4</span>
+          <h3 class="font-bold text-slate-900 text-sm">Eksekusi Treatment</h3>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Penanganan hama sesuai SOP pengendalian dan standar keselamatan bahan aktif.</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-brand-50 border border-brand-200">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-brand-700 text-white font-bold text-sm mb-3">5</span>
+          <h3 class="font-bold text-brand-900 text-sm">Laporan Digital</h3>
+          <p class="text-xs text-brand-800 mt-1.5 leading-relaxed">Unduh Laporan Treatment resmi kapan saja melalui Portal Pelacakan berbasis Order ID.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Paket & Pembayaran -->
+  <section id="skema-paket" class="py-14 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700">Residensial & Insidental</span>
+            <span class="text-xs font-semibold text-brand-700">Ideal untuk Rumah & Ruko</span>
+          </div>
+          <h3 class="mt-3 text-xl font-extrabold text-slate-900">One Time Treatment</h3>
+          <p class="mt-2 text-sm text-slate-600">Penanganan tuntas dalam 1 paket pengerjaan (mencakup kunjungan treatment utama dan evaluasi/monitoring lanjutan).</p>
+          <ul class="mt-4 space-y-2 text-sm text-slate-700">
+            <li class="flex items-center gap-2"><span class="text-brand-600 font-bold">✓</span> Laporan Survei & Laporan Treatment Digital</li>
+            <li class="flex items-center gap-2"><span class="text-brand-600 font-bold">✓</span> Skema bayar: DP 30% Pasca-Kontrak, pelunasan maks. H+7 pasca-treatment</li>
+          </ul>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border-2 border-brand-600 shadow-sm relative">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-brand-100 text-brand-800">Rekomendasi Komersial (B2B)</span>
+            <span class="text-xs font-semibold text-brand-700">F&B, Faskes, Kantor, Gudang</span>
+          </div>
+          <h3 class="mt-3 text-xl font-extrabold text-slate-900">Contract Monthly (Kontrak Berkala)</h3>
+          <p class="mt-2 text-sm text-slate-600">Perlindungan rutin bulanan (opsi 3–12 bulan, 2x kunjungan/bulan) untuk menjaga kepatuhan audit sanitasi secara berkelanjutan.</p>
+          <ul class="mt-4 space-y-2 text-sm text-slate-700">
+            <li class="flex items-center gap-2"><span class="text-brand-600 font-bold">✓</span> Arsip Laporan Treatment berkala siap audit setiap bulan</li>
+            <li class="flex items-center gap-2"><span class="text-brand-600 font-bold">✓</span> Mendukung opsi bayar <strong>Pasca-Kontrak</strong> maupun <strong>Pasca-Treatment (TOP H+7/H+14)</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Section 1: Booking Survei + Live Estimator -->
+  <section id="booking-survei" class="py-16 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-brand-700">Modul 1 — Self-Service Acquisition</span>
+        <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-slate-900">Booking Survei Mandiri & Estimasi Biaya</h2>
+        <p class="mt-1.5 text-sm sm:text-base text-slate-600">Isi detail properti di bawah ini. Estimasi harga terhitung otomatis dan Order ID langsung diterbitkan.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <!-- Booking Form -->
+        <form id="bookingForm" class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-7" novalidate>
+
+          <!-- Step 1: Data Properti & Hama -->
+          <div>
+            <div class="flex items-center gap-2.5 pb-3 border-b border-slate-100">
+              <span class="w-6 h-6 rounded-full bg-brand-700 text-white text-xs font-bold flex items-center justify-center">1</span>
+              <h3 class="font-bold text-slate-900">Informasi Properti & Masalah Hama</h3>
+            </div>
+
+            <div class="mt-4 space-y-5">
+              <!-- Tipe Properti -->
+              <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-2">Tipe Properti <span class="text-red-500">*</span></label>
+                <div class="grid sm:grid-cols-2 gap-3">
+                  <label class="radio-card cursor-pointer">
+                    <input type="radio" name="tipe_properti" value="Komersial (B2B)" class="sr-only" checked />
+                    <div class="p-3.5 rounded-xl border border-slate-200 hover:border-brand-500 transition">
+                      <p class="font-bold text-sm text-slate-900">Komersial / Bisnis (B2B)</p>
+                      <p class="text-xs text-slate-500 mt-0.5">Restoran, kafe, klinik/RS, hotel, kantor, gudang</p>
+                    </div>
+                  </label>
+                  <label class="radio-card cursor-pointer">
+                    <input type="radio" name="tipe_properti" value="Residensial (B2C)" class="sr-only" />
+                    <div class="p-3.5 rounded-xl border border-slate-200 hover:border-brand-500 transition">
+                      <p class="font-bold text-sm text-slate-900">Residensial / Hunian (B2C)</p>
+                      <p class="text-xs text-slate-500 mt-0.5">Rumah tinggal, kos-kosan, apartemen pribadi</p>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Jenis Hama -->
+              <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-2">Jenis Hama yang Dikeluhkan <span class="text-red-500">*</span> <span class="text-xs font-normal text-slate-500">(boleh pilih lebih dari satu)</span></label>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5" id="pestContainer">
+                  <label class="pest-card cursor-pointer">
+                    <input type="checkbox" name="jenis_hama" value="Tikus (Rodent)" data-mult="1.20" class="sr-only" checked />
+                    <div class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 flex items-center justify-between transition">
+                      <span>Tikus</span>
+                      <span class="text-[11px] font-medium text-slate-400">Rodent</span>
+                    </div>
+                  </label>
+                  <label class="pest-card cursor-pointer">
+                    <input type="checkbox" name="jenis_hama" value="Kecoa" data-mult="1.10" class="sr-only" />
+                    <div class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 flex items-center justify-between transition">
+                      <span>Kecoa</span>
+                      <span class="text-[11px] font-medium text-slate-400">Crawling</span>
+                    </div>
+                  </label>
+                  <label class="pest-card cursor-pointer">
+                    <input type="checkbox" name="jenis_hama" value="Rayap" data-mult="1.45" class="sr-only" />
+                    <div class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 flex items-center justify-between transition">
+                      <span>Rayap</span>
+                      <span class="text-[11px] font-medium text-slate-400">Termite</span>
+                    </div>
+                  </label>
+                  <label class="pest-card cursor-pointer">
+                    <input type="checkbox" name="jenis_hama" value="Nyamuk & Lalat" data-mult="1.10" class="sr-only" />
+                    <div class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 flex items-center justify-between transition">
+                      <span>Nyamuk/Lalat</span>
+                      <span class="text-[11px] font-medium text-slate-400">Flying</span>
+                    </div>
+                  </label>
+                  <label class="pest-card cursor-pointer">
+                    <input type="checkbox" name="jenis_hama" value="Semut & Hama Umum" data-mult="1.05" class="sr-only" />
+                    <div class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 flex items-center justify-between transition">
+                      <span>Semut/Umum</span>
+                      <span class="text-[11px] font-medium text-slate-400">General</span>
+                    </div>
+                  </label>
+                </div>
+                <p id="pestError" class="hidden mt-1.5 text-xs font-medium text-red-600">Pilih minimal satu jenis hama.</p>
+              </div>
+
+              <!-- Luas Bangunan -->
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <label for="luasM2" class="block text-sm font-semibold text-slate-700">Estimasi Luas Bangunan (m²) <span class="text-red-500">*</span></label>
+                  <div class="flex gap-1.5">
+                    <button type="button" data-area="70" class="area-preset px-2 py-0.5 text-xs font-semibold rounded bg-slate-100 hover:bg-brand-100 text-slate-600 hover:text-brand-800 transition">70 m²</button>
+                    <button type="button" data-area="150" class="area-preset px-2 py-0.5 text-xs font-semibold rounded bg-slate-100 hover:bg-brand-100 text-slate-600 hover:text-brand-800 transition">150 m²</button>
+                    <button type="button" data-area="300" class="area-preset px-2 py-0.5 text-xs font-semibold rounded bg-slate-100 hover:bg-brand-100 text-slate-600 hover:text-brand-800 transition">300 m²</button>
+                    <button type="button" data-area="600" class="area-preset px-2 py-0.5 text-xs font-semibold rounded bg-slate-100 hover:bg-brand-100 text-slate-600 hover:text-brand-800 transition">600 m²</button>
+                  </div>
+                </div>
+                <input type="number" id="luasM2" name="luas_m2" min="20" max="50000" value="150" required
+                  class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-900 focus:border-brand-600 focus:ring-2 focus:ring-brand-200 outline-none transition"
+                  placeholder="Contoh: 150" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2: Paket, Pembayaran & Jadwal Survei -->
+          <div>
+            <div class="flex items-center gap-2.5 pb-3 border-b border-slate-100">
+              <span class="w-6 h-6 rounded-full bg-brand-700 text-white text-xs font-bold flex items-center justify-center">2</span>
+              <h3 class="font-bold text-slate-900">Preferensi Paket, Pembayaran & Jadwal Survei</h3>
+            </div>
+
+            <div class="mt-4 space-y-5">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="paket" class="block text-sm font-semibold text-slate-700 mb-1.5">Paket yang Diminati <span class="text-red-500">*</span></label>
+                  <select id="paket" name="paket" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium text-slate-800 bg-white focus:border-brand-600 focus:ring-2 focus:ring-brand-200 outline-none">
+                    <option value="Contract Monthly">Contract Monthly (Kontrak Berkala)</option>
+                    <option value="One Time Treatment">One Time Treatment (1 Paket Pengerjaan)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="preferensiBayar" class="block text-sm font-semibold text-slate-700 mb-1.5">Preferensi Waktu Pembayaran <span class="text-red-500">*</span></label>
+                  <select id="preferensiBayar" name="preferensi_bayar" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium text-slate-800 bg-white focus:border-brand-600 focus:ring-2 focus:ring-brand-200 outline-none">
+                    <option value="Pasca-Kontrak (DP 30% + Lunas H+7)">Pasca-Kontrak (DP 30% + Pelunasan H+7)</option>
+                    <option value="Pasca-Treatment (TOP H+7 / B2B)">Pasca-Treatment (Setelah Pekerjaan Selesai)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Dynamic Business Rule Alert -->
+              <div id="paymentRuleNotice" class="hidden rounded-xl bg-amber-50 border border-amber-200 p-3.5 text-xs text-amber-900 leading-relaxed">
+                <strong class="font-bold">Catatan Kebijakan Pembayaran:</strong> Skema pelunasan 100% <em>Pasca-Treatment</em> diprioritaskan bagi klien <strong>Komersial (B2B)</strong> dengan kontrak/PO resmi. Untuk hunian <strong>Residensial (B2C)</strong>, standar berlaku DP 30% setelah kontrak dan pelunasan maksimal H+7 setelah treatment. Preferensi Anda tetap kami catat untuk ditinjau admin.
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="tanggalSurvei" class="block text-sm font-semibold text-slate-700 mb-1.5">Tanggal Survei <span class="text-red-500">*</span></label>
+                  <input type="date" id="tanggalSurvei" name="tanggal_survei" required
+                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-brand-600 focus:ring-2 focus:ring-brand-200 outline-none" />
+                </div>
+                <div>
+                  <label for="sesiSurvei" class="block text-sm font-semibold text-slate-700 mb-1.5">Sesi Kunjungan Survei <span class="text-red-500">*</span></label>
+                  <select id="sesiSurvei" name="sesi_survei" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium text-slate-800 bg-white focus:border-brand-600 focus:ring-2 focus:ring-brand-200 outline-none">
+                    <option value="Pagi (09:00 - 12:00 WITA)">Pagi (09:00 - 12:00 WITA)</option>
+                    <option value="Siang (13:00 - 16:00 WITA)">Siang (13:00 - 16:00 WITA)</option>
+                    <option value="Sore (16:00 - 18:00 WITA)">Sore (16:00 - 18:00 WITA)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Kontak & Alamat -->
+          <div>
+            <div class="flex items-center gap-2.5 pb-3 border-b border-slate-100">
+              <span class="w-6 h-6 rounded-full bg-brand-700 text-white text-xs font-bold flex items-center justify-center">3</span>
+              <h3 class="font-bold text-slate-900">Kontak PIC & Alamat Lokasi</h3>
+            </div>
+
+            <div class="mt-4 space-y-4">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="nama" class="block text-sm font-semibold text-slate-700 mb-1.5">Nama Lengkap / PIC <span class="text-red-500">*</span></label>
+                  <input type="text" id="nama" name="nama" required placeholder="Contoh: Hendra Wijaya"
+                    class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-brand-600 focus:ring-2 focus:ring-brand-200 outline-none" />
+                </div>
+                <div>
+                  <label for="noHp" class="block text-sm font-semibold text-slate-700 mb-1.5">Nomor HP / WhatsApp <span class="text-red-500">*</span></label>
+                  <input type="tel" id="noHp" name="no_hp" required placeholder="Contoh: 081234567890"
+                    class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-brand-600 focus:ring-2 focus:ring-brand-200 outline-none" />
+                  <p class="mt-1 text-[11px] text-slate-500">4 digit terakhir digunakan sebagai verifikasi akses Laporan Treatment.</p>
+                </div>
+              </div>
+
+              <div id="instansiWrapper">
+                <label for="instansi" class="block text-sm font-semibold text-slate-700 mb-1.5">Nama Perusahaan / Usaha / Instansi <span class="text-xs font-normal text-slate-400">(opsional untuk residensial)</span></label>
+                <input type="text" id="instansi" name="instansi" placeholder="Contoh: Restoran Dapur Nusantara / Klinik Sehat Sentosa"
+                  class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-brand-600 focus:ring-2 focus:ring-brand-200 outline-none" />
+              </div>
+
+              <div>
+                <label for="alamat" class="block text-sm font-semibold text-slate-700 mb-1.5">Alamat Lengkap Properti <span class="text-red-500">*</span></label>
+                <textarea id="alamat" name="alamat" rows="2" required placeholder="Jalan, nomor bangunan, patokan, kecamatan/kabupaten..."
+                  class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-brand-600 focus:ring-2 focus:ring-brand-200 outline-none"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Form Error Alert -->
+          <div id="formErrorBanner" class="hidden rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700 font-medium"></div>
+
+          <!-- Submit Button -->
+          <button type="submit" id="submitBtn"
+            class="w-full py-3.5 px-6 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-base shadow-md shadow-brand-900/15 flex items-center justify-center gap-2 transition disabled:opacity-60 disabled:cursor-not-allowed">
+            <span id="submitBtnText">Kirim Booking Survei & Dapatkan Order ID</span>
+            <svg id="submitSpinner" class="hidden w-5 h-5 animate-spin text-white" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+            </svg>
+          </button>
+        </form>
+
+        <!-- Sticky Live Price Estimator -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-24 space-y-4">
+          <div class="bg-slate-900 text-white rounded-2xl p-6 shadow-lg border border-slate-800">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-emerald-400">Kalkulator Real-Time</p>
+                <h3 class="text-lg font-extrabold mt-0.5">Estimasi Biaya Awal</h3>
+              </div>
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-300 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+              </div>
+            </div>
+
+            <dl class="mt-4 space-y-2.5 text-sm">
+              <div class="flex justify-between">
+                <dt class="text-slate-400">Tipe Properti</dt>
+                <dd id="estProperti" class="font-semibold text-white">Komersial (B2B)</dd>
+              </div>
+              <div class="flex justify-between">
+                <dt class="text-slate-400">Luas Area</dt>
+                <dd id="estLuas" class="font-semibold text-white">150 m²</dd>
+              </div>
+              <div class="flex justify-between gap-4">
+                <dt class="text-slate-400 shrink-0">Target Hama</dt>
+                <dd id="estHama" class="font-semibold text-emerald-300 text-right">Tikus (Rodent)</dd>
+              </div>
+              <div class="flex justify-between">
+                <dt class="text-slate-400">Paket</dt>
+                <dd id="estPaket" class="font-semibold text-white">Contract Monthly</dd>
+              </div>
+            </dl>
+
+            <div class="mt-5 pt-5 border-t border-slate-800">
+              <p class="text-xs text-slate-400" id="estUnitLabel">Estimasi Kisaran Biaya / Bulan</p>
+              <p id="estHargaRange" class="mt-1 text-2xl font-extrabold text-emerald-400 tracking-tight">Rp 1.150.000 - Rp 1.500.000</p>
+              <p class="mt-3 text-[11px] text-slate-400 leading-relaxed">
+                *Estimasi awal bersifat indikatif. Harga penawaran resmi ditentukan setelah teknisi memverifikasi tingkat infestasi saat survei lapangan.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 text-xs text-slate-600 space-y-2">
+            <p class="font-bold text-slate-800 text-sm">Apa yang terjadi setelah Anda klik Kirim?</p>
+            <p>1. Sistem menerbitkan <strong>Order ID</strong> unik secara instan.</p>
+            <p>2. Data masuk ke jadwal tim operasional Nirhama (Google Sheets).</p>
+            <p>3. Anda dapat memantau status survei, kontrak, pembayaran, hingga unduh <strong>Laporan Treatment</strong> langsung di portal bawah ini.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Section 2: Portal Cek Status & Laporan Treatment Digital -->
+  <section id="portal-laporan" class="py-16 bg-white border-t border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto">
+        <span class="text-xs font-bold uppercase tracking-wider text-brand-700">Modul 2 — Transparency & Audit Portal</span>
+        <h2 class="mt-1.5 text-2xl sm:text-3xl font-extrabold text-slate-900">Portal Cek Status & Laporan Treatment</h2>
+        <p class="mt-2 text-sm sm:text-base text-slate-600">Masukkan <strong>Order ID</strong> dan <strong>4 digit terakhir nomor HP</strong> Anda untuk melihat progres layanan dan mengunduh dokumen resmi.</p>
+      </div>
+
+      <!-- Lookup Form Card -->
+      <div class="mt-8 bg-slate-50 rounded-2xl border border-slate-200 p-6 sm:p-7">
+        <form id="lookupForm" class="grid sm:grid-cols-12 gap-3.5 items-end">
+          <div class="sm:col-span-5">
+            <label for="lookupOrderId" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Order ID</label>
+            <input type="text" id="lookupOrderId" required placeholder="Contoh: NRH-2612-0001"
+              class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-bold uppercase tracking-wide text-slate-900 focus:border-brand-600 focus:ring-2 focus:ring-brand-200 outline-none" />
+          </div>
+          <div class="sm:col-span-4">
+            <label for="lookupLast4" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">4 Digit Terakhir No. HP</label>
+            <input type="text" id="lookupLast4" required maxlength="4" pattern="[0-9]{4}" placeholder="Contoh: 4589"
+              class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-bold tracking-widest text-slate-900 focus:border-brand-600 focus:ring-2 focus:ring-brand-200 outline-none" />
+          </div>
+          <div class="sm:col-span-3">
+            <button type="submit" id="lookupBtn"
+              class="w-full py-3 px-5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition flex items-center justify-center gap-2">
+              <span id="lookupBtnText">Lacak Pesanan</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Quick Demo Sample Pills -->
+        <div class="mt-4 pt-4 border-t border-slate-200 flex flex-wrap items-center gap-2 text-xs text-slate-500">
+          <span class="font-semibold text-slate-600">Coba data sampel (untuk uji demo):</span>
+          <button type="button" data-sample-id="NRH-2612-0001" data-sample-last4="4589"
+            class="sample-lookup px-3 py-1 rounded-full bg-white border border-slate-300 hover:border-brand-600 hover:text-brand-700 font-semibold transition">
+            NRH-2612-0001 (Laporan Terbit • B2B)
+          </button>
+          <button type="button" data-sample-id="NRH-2612-0002" data-sample-last4="7721"
+            class="sample-lookup px-3 py-1 rounded-full bg-white border border-slate-300 hover:border-brand-600 hover:text-brand-700 font-semibold transition">
+            NRH-2612-0002 (Menunggu Treatment • B2C)
+          </button>
+        </div>
+      </div>
+
+      <!-- Lookup Error -->
+      <div id="lookupError" class="hidden mt-5 rounded-xl bg-red-50 border border-red-200 px-5 py-4 text-sm text-red-700 font-medium text-center"></div>
+
+      <!-- Lookup Result Card -->
+      <div id="lookupResult" class="hidden mt-6 bg-white rounded-2xl border border-slate-200 shadow-md overflow-hidden">
+        <!-- Result Header -->
+        <div class="bg-slate-900 text-white px-6 py-5 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p class="text-xs font-semibold text-emerald-300 uppercase tracking-wider">Detail Order Terverifikasi</p>
+            <div class="flex items-center gap-3 mt-1">
+              <h3 id="resOrderId" class="text-xl font-extrabold tracking-wide">NRH-2612-0001</h3>
+              <span id="resStatusBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">REPORT_PUBLISHED_CLOSED</span>
+            </div>
+          </div>
+          <div class="text-left sm:text-right">
+            <p class="text-xs text-slate-400">Status Pembayaran</p>
+            <p id="resPaymentStatus" class="text-sm font-bold text-white mt-0.5">LUNAS</p>
+          </div>
+        </div>
+
+        <!-- Stepper Progress -->
+        <div class="px-6 py-6 bg-slate-50 border-b border-slate-200">
+          <div class="grid grid-cols-5 gap-2 text-center" id="statusStepper">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Order Details Grid -->
+        <div class="p-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+            <p class="text-xs text-slate-500">Nama Klien / PIC</p>
+            <p id="resNama" class="font-bold text-slate-900 mt-0.5">-</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+            <p class="text-xs text-slate-500">Properti & Target Hama</p>
+            <p id="resPropertiHama" class="font-bold text-slate-900 mt-0.5">-</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+            <p class="text-xs text-slate-500">Paket & Skema Pembayaran</p>
+            <p id="resPaketBayar" class="font-bold text-slate-900 mt-0.5">-</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+            <p class="text-xs text-slate-500">Jadwal Survei</p>
+            <p id="resJadwalSurvei" class="font-bold text-slate-900 mt-0.5">-</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100 sm:col-span-2">
+            <p class="text-xs text-slate-500">Catatan Teknisi / Operasional</p>
+            <p id="resCatatan" class="font-medium text-slate-800 mt-0.5">-</p>
+          </div>
+        </div>
+
+        <!-- Document Downloads -->
+        <div class="px-6 pb-6">
+          <div class="rounded-xl border border-brand-200 bg-brand-50/70 p-4 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h4 class="font-bold text-brand-900 text-sm">Arsip Dokumen Layanan Digital</h4>
+              <p class="text-xs text-brand-800 mt-0.5">Dokumen aktif otomatis setelah tim teknis menyelesaikan survei atau treatment.</p>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <button type="button" id="btnLaporanSurvei" disabled
+                class="px-4 py-2.5 rounded-lg text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-45 disabled:cursor-not-allowed transition flex items-center gap-1.5">
+                📄 Laporan Survei
+              </button>
+              <button type="button" id="btnLaporanTreatment" disabled
+                class="px-4 py-2.5 rounded-lg text-xs font-bold bg-brand-700 hover:bg-brand-800 text-white disabled:opacity-45 disabled:cursor-not-allowed shadow-sm transition flex items-center gap-1.5">
+                📋 Buka / Unduh Laporan Treatment
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 py-10 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div>
+        <p class="font-bold text-white text-sm">Nirhama Pest Control — Digital Portal MVP v1.0</p>
+        <p class="mt-1">Sistem Booking Survei Mandiri & Arsip Laporan Treatment Terintegrasi Google Sheets.</p>
+      </div>
+      <div class="text-center sm:text-right">
+        <p>Butuh bantuan darurat infestasi berat?</p>
+        <a href="#booking-survei" class="text-emerald-400 hover:underline font-semibold">Gunakan Form Prioritas di Atas →</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Confirmation Modal (Post-Booking) -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-200 text-center">
+      <div class="w-14 h-14 rounded-full bg-brand-100 text-brand-700 mx-auto flex items-center justify-center mb-4">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+      </div>
+      <h3 class="text-xl font-extrabold text-slate-900">Booking Survei Berhasil!</h3>
+      <p class="mt-1.5 text-sm text-slate-600">Simpan Order ID di bawah ini untuk memantau status dan mengunduh Laporan Treatment Anda.</p>
+
+      <div class="mt-5 bg-slate-50 border-2 border-dashed border-brand-300 rounded-xl p-4">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Order ID Anda</p>
+        <p id="modalOrderId" class="mt-1 text-2xl font-extrabold text-brand-800 tracking-wider">NRH-2612-0003</p>
+        <p id="modalModeNote" class="mt-1.5 text-[11px] text-slate-500"></p>
+      </div>
+
+      <div class="mt-5 grid grid-cols-2 gap-2.5">
+        <button type="button" id="copyOrderBtn" class="py-2.5 px-4 rounded-xl border border-slate-300 font-bold text-xs text-slate-700 hover:bg-slate-50 transition">
+          Salin Order ID
+        </button>
+        <button type="button" id="trackNowBtn" class="py-2.5 px-4 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-xs transition">
+          Lacak Status Sekarang
+        </button>
+      </div>
+      <button type="button" id="closeConfirmModal" class="mt-3 text-xs font-semibold text-slate-400 hover:text-slate-600">Tutup</button>
+    </div>
+  </div>
+
+  <!-- Digital Treatment Report Preview & Print Modal -->
+  <div id="reportModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div id="printableReport" class="bg-white rounded-2xl max-w-3xl w-full shadow-2xl border border-slate-200 overflow-hidden my-8">
+      <!-- Report Top Bar -->
+      <div class="bg-brand-900 text-white px-6 py-5 flex items-center justify-between">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-widest text-emerald-300">Dokumen Resmi Layanan</p>
+          <h3 class="text-lg font-extrabold mt-0.5">LAPORAN TREATMENT PENGENDALIAN HAMA</h3>
+          <p class="text-xs text-slate-300">Nirhama Pest Control — Standar Sanitasi & Audit Compliance</p>
+        </div>
+        <div class="text-right">
+          <p class="text-xs text-emerald-300 font-semibold">Nomor Order</p>
+          <p id="rptOrderId" class="text-base font-extrabold tracking-wider">NRH-2612-0001</p>
+        </div>
+      </div>
+
+      <div class="p-6 space-y-5 text-sm">
+        <div class="grid sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <div>
+            <p class="text-xs text-slate-500">Nama Klien / Properti</p>
+            <p id="rptClient" class="font-bold text-slate-900">-</p>
+          </div>
+          <div>
+            <p class="text-xs text-slate-500">Target Hama & Paket</p>
+            <p id="rptScope" class="font-bold text-slate-900">-</p>
+          </div>
+          <div>
+            <p class="text-xs text-slate-500">Status Pembayaran & Kontrak</p>
+            <p id="rptPayment" class="font-bold text-brand-700">-</p>
+          </div>
+          <div>
+            <p class="text-xs text-slate-500">Tanggal Terbit Laporan</p>
+            <p id="rptDate" class="font-bold text-slate-900">-</p>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-slate-900 mb-2">Ringkasan Tindakan & Bahan Aktif</h4>
+          <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-100 text-slate-700 font-bold">
+                <tr>
+                  <th class="px-3.5 py-2.5">Area Treatment</th>
+                  <th class="px-3.5 py-2.5">Metode Aplikasi</th>
+                  <th class="px-3.5 py-2.5">Bahan Aktif / Umpan</th>
+                  <th class="px-3.5 py-2.5">Status Temuan</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr>
+                  <td class="px-3.5 py-2.5 font-semibold">Area Dapur & Gudang Kering</td>
+                  <td class="px-3.5 py-2.5">Baiting Station & Gel Baiting</td>
+                  <td class="px-3.5 py-2.5">Brodifacoum 0.005% / Fipronil 0.05%</td>
+                  <td class="px-3.5 py-2.5 text-brand-700 font-semibold">Terkendali</td>
+                </tr>
+                <tr>
+                  <td class="px-3.5 py-2.5 font-semibold">Perimeter Luar & Saluran</td>
+                  <td class="px-3.5 py-2.5">Residual Spraying & Trapping</td>
+                  <td class="px-3.5 py-2.5">Cypermethrin 100 EC + Glue Board</td>
+                  <td class="px-3.5 py-2.5 text-brand-700 font-semibold">Steril / Aman</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4">
+          <h4 class="font-bold text-brand-900 text-xs uppercase tracking-wider">Rekomendasi Sanitasi & Pencegahan</h4>
+          <p id="rptNotes" class="text-xs text-brand-900 mt-1 leading-relaxed">-</p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between pt-3 border-t border-slate-200 gap-3 no-print">
+          <p class="text-xs text-slate-500">Dokumen terverifikasi secara digital oleh sistem Nirhama.</p>
+          <div class="flex gap-2.5">
+            <button type="button" id="closeReportModal" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50">Tutup</button>
+            <button type="button" onclick="window.print()" class="px-4 py-2 rounded-lg bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold">🖨️ Cetak / Simpan PDF</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
